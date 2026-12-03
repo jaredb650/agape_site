@@ -233,6 +233,14 @@ const EVENTS: EventItem[] = [
     image: asset("/images/events/serafina.webp"),
     ticketUrl: "https://posh.vip/e/agap-presents-serafina-all-night-long",
   },
+  {
+    title: "Refuge: 2HOT2PLAY, Cleopard2000, Andrés Garcil, Bella Hex, Elivvate",
+    date: "Dec 18, 2026",
+    dateISO: "2026-12-18",
+    venue: "366 Ten Eyck, BKLYN NY",
+    image: asset("/images/events/refuge-dec-18.jpg"),
+    ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-cleopard2000-2hot2play-andres-garcil-bella-hex-tickets-2004626393506",
+  },
 ];
 
 const RESIDENTS = [
