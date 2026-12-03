@@ -391,7 +391,7 @@ a {
   font-weight: 400;
   font-display: swap;
 }
-.wfest { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: clamp(600px, 82vh, 780px); padding: 72px 24px; background: #000; color: #fff; font-family: var(--font-orbitron), sans-serif; border-top: 1px dashed var(--color-tertiary-dark); border-bottom: 1px dashed var(--color-tertiary-dark); }
+.wfest { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: clamp(600px, 82vh, 780px); padding: 72px 24px; background: #000; color: #fff; font-family: var(--font-orbitron), sans-serif; }
 .wfest-background, .wfest-vignette, .wfest-scanlines { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .wfest-background { opacity: 0; transition: opacity 2s .9s; }
 .wfest.is-inview .wfest-background { opacity: .65; }
@@ -408,7 +408,7 @@ a {
 .wfest-frame i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
 .wfest-label { position: absolute; top: 40px; left: 44px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #888; }
 .wfest-content { width: min(100%, 560px); text-align: center; }
-.wfest-logo { margin: 0 auto 28px; width: min(100%, 420px); }
+.wfest-logo { margin: 0 auto 28px; width: min(100%, 210px); }
 .wfest-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 22px #0009); }
 .wfest-details { display: grid; justify-items: center; gap: 12px; text-transform: uppercase; }
 .wfest-edition, .wfest-date { margin: 0; font-family: "Chonky Pixels", monospace; font-weight: 400; }
@@ -455,7 +455,7 @@ a {
   .wfest { min-height: 0; padding: 88px 28px 80px; }
   .wfest-frame { inset: 14px; }
   .wfest-label { top: 30px; left: 32px; }
-  .wfest-logo { width: min(100%, 320px); }
+  .wfest-logo { width: min(100%, 160px); }
   .wfest-motion { right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
