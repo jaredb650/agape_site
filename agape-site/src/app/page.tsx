@@ -240,6 +240,14 @@ const EVENTS: EventItem[] = [
     image: asset("/images/events/refuge-dec-18.jpg"),
     ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-cleopard2000-2hot2play-andres-garcil-bella-hex-tickets-2004626393506",
   },
+  {
+    title: "FUTURE.666 — All Night Long",
+    date: "Jan 30, 2027",
+    dateISO: "2027-01-30",
+    venue: "Warehouse Location — Brooklyn, NY",
+    image: asset("/images/events/future666.jpg"),
+    ticketUrl: "https://posh.vip/e/gap-presents-future666-all-night-long",
+  },
 ];
 
 const RESIDENTS = [
