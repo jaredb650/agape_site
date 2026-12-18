@@ -52,7 +52,7 @@
 
 @font-face {
   font-family: "Vanilla Cream";
-  src: url("./fonts/VanillaCreamOx-Regular.otf") format("opentype");
+  src: url("./fonts/VanillaCreamOx-Regular-Latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -60,7 +60,7 @@
 
 @font-face {
   font-family: "Bit Blast Sans";
-  src: url("./fonts/bitblastsans-regular.otf") format("opentype");
+  src: url("./fonts/bitblastsans-regular-Latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -68,10 +68,18 @@
 
 @font-face {
   font-family: "Bit Blast Sans Textured";
-  src: url("./fonts/bitblastsans-textured.otf") format("opentype");
+  src: url("./fonts/bitblastsans-textured-Latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+/* Bit Blast has negative side bearings. Leave room for adjacent accents
+   at body sizes while respecting explicit tracking on the tagline. */
+@layer base {
+  p.font-body {
+    letter-spacing: 0.085em;
+  }
 }
 
 /* ===== Tailwind v4 Theme ===== */

@@ -11,15 +11,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://agapemusic.us"
   ),
   title: {
-    default: "AGAPE | Pushing the Limits of Electronic Music in NYC's Underground",
-    template: "%s | AGAPE Music",
+    default: "ÄGAPĒ | Pushing the Limits of Electronic Music in NYC's Underground",
+    template: "%s | ÄGAPĒ Music",
   },
   description:
     "New York underground electronic music platform and record label. Events, resident DJs, and community in Brooklyn.",
   openGraph: {
-    title: "AGAPE | Underground Electronic Music — Brooklyn, NY",
+    title: "ÄGAPĒ | Underground Electronic Music — Brooklyn, NY",
     description: "New York underground electronic music platform and record label. Events, resident DJs, and community in Brooklyn.",
-    siteName: "AGAPE Music",
+    siteName: "ÄGAPĒ Music",
     url: "https://agapemusic.us",
     type: "website",
     locale: "en_US",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AGAPE | Underground Electronic Music — Brooklyn, NY",
+    title: "ÄGAPĒ | Underground Electronic Music — Brooklyn, NY",
     description: "New York underground electronic music platform and record label. Events, resident DJs, and community in Brooklyn.",
     images: ["/images/og-image.jpg"],
   },

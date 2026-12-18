@@ -3,7 +3,7 @@ import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
   title: "News",
-  description: "The latest from AGAPE — announcements, editorials, and updates from the collective.",
+  description: "The latest from ÄGAPĒ — announcements, editorials, and updates from the collective.",
   path: "/news",
   noindex: true,
 });

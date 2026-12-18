@@ -3,7 +3,7 @@ import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
   title: "Events",
-  description: "Upcoming AGAPE events in Brooklyn and beyond. Ticket links, lineups, and venues.",
+  description: "Upcoming ÄGAPĒ events in Brooklyn and beyond. Ticket links, lineups, and venues.",
   path: "/events",
   noindex: true,
 });

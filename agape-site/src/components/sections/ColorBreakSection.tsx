@@ -112,7 +112,7 @@ export default function ColorBreakSection() {
   const isMobile = useMediaQuery("(max-width: 767px)");
 
   const words =
-    "Agapē is built around the dancefloor. We focus on good music, strong sound systems, and spaces where people can come together and experience the night without distractions.".split(
+    "ÄGAPĒ is built around the dancefloor. We focus on good music, strong sound systems, and spaces where people can come together and experience the night without distractions.".split(
       " "
     );
 
@@ -190,9 +190,13 @@ export default function ColorBreakSection() {
             letterSpacing: "0.02em",
           }}
         >
-          {words.map((word, i) => (
-            <GlitchWord key={i} word={word} />
-          ))}
+          {words.map((word, i) =>
+            word === "ÄGAPĒ" ? (
+              <span key={i}>{word}</span>
+            ) : (
+              <GlitchWord key={i} word={word} />
+            )
+          )}
         </motion.h2>
 
         {/* Stats row */}

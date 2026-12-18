@@ -3,7 +3,7 @@ import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
   title: "Privacy",
-  description: "Privacy policy for AGAPE Music.",
+  description: "Privacy policy for ÄGAPĒ Music.",
   path: "/privacy",
   noindex: true,
 });

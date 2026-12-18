@@ -129,7 +129,7 @@ export function Navbar() {
                     scrollToTop();
                   }
                 }}
-                aria-label="AGAPE Music — Home"
+                aria-label="ÄGAPĒ Music — Home"
                 className="relative z-50"
               >
                 <motion.div
@@ -139,7 +139,7 @@ export function Navbar() {
                 >
                   <Image
                     src={asset("/images/agape_logo_white.png")}
-                    alt="AGAPE Music"
+                    alt="ÄGAPĒ Music"
                     width={120}
                     height={60}
                     priority
@@ -299,7 +299,7 @@ export function Navbar() {
               >
                 <Image
                   src={asset("/images/agape_logo_white.png")}
-                  alt="AGAPE Music"
+                  alt="ÄGAPĒ Music"
                   width={80}
                   height={40}
                   className="h-7 w-auto opacity-60 transition-opacity duration-300 group-hover:opacity-100"

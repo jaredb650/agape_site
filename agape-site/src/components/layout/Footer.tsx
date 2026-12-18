@@ -30,7 +30,7 @@ export function Footer() {
             <Link href="/">
               <Image
                 src={asset("/images/agape_logo_white.png")}
-                alt="AGAPE Music"
+                alt="ÄGAPĒ Music"
                 width={120}
                 height={60}
                 className="h-10 w-auto"

@@ -54,7 +54,7 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AGAPE Music",
+    name: "ÄGAPĒ Music",
     url: SITE_URL,
     logo: `${SITE_URL}/images/agape_logo_white.png`,
     description:
@@ -107,7 +107,7 @@ export function eventSchema(event: {
     }),
     organizer: {
       "@type": "Organization",
-      name: "AGAPE Music",
+      name: "ÄGAPĒ Music",
       url: SITE_URL,
     },
   };
@@ -169,7 +169,7 @@ export function articleSchema(article: {
     url: `${SITE_URL}/news/${article.slug}`,
     publisher: {
       "@type": "Organization",
-      name: "AGAPE Music",
+      name: "ÄGAPĒ Music",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/images/agape_logo_white.png`,
