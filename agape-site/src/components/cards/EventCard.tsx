@@ -11,6 +11,7 @@ interface EventCardProps {
   date: string;
   venue: string;
   image: string;
+  imagePosition?: string;
   ticketUrl: string;
   ctaLabel?: string;
   index: number;
@@ -25,6 +26,7 @@ export default function EventCard({
   date,
   venue,
   image,
+  imagePosition,
   ticketUrl,
   ctaLabel,
   index,
@@ -67,7 +69,7 @@ export default function EventCard({
             alt={title}
             fill
             sizes="(max-width: 1023px) 100vw, 1200px"
-            className="object-cover"
+            className={`object-cover ${imagePosition ?? ""}`}
             style={{
               filter: isHovered ? "brightness(0.6)" : "brightness(0.3)",
               transition: "filter 0.5s ease",

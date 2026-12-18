@@ -37,6 +37,7 @@ type EventItem = {
   hideAfterISO?: string; // optional override: last day the event stays visible (multi-day events)
   venue: string;
   image: string;
+  imagePosition?: string;
   ticketUrl: string;
   ctaLabel?: string;
 };
@@ -241,12 +242,30 @@ const EVENTS: EventItem[] = [
     ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-cleopard2000-2hot2play-andres-garcil-bella-hex-tickets-2004626393506",
   },
   {
+    title: "Refuge: DJ Rush, DEAS, Henry Chow",
+    date: "Jan 15, 2027",
+    dateISO: "2027-01-15",
+    venue: "366 Ten Eyck, BKLYN NY",
+    image: asset("/images/events/refuge-jan-15.jpg"),
+    imagePosition: "object-bottom lg:object-top",
+    ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-dj-rush-deas-henry-chow-tickets-2006362472164",
+  },
+  {
     title: "FUTURE.666 — All Night Long",
     date: "Jan 30, 2027",
     dateISO: "2027-01-30",
     venue: "Warehouse Location — Brooklyn, NY",
     image: asset("/images/events/future666.jpg"),
     ticketUrl: "https://posh.vip/e/gap-presents-future666-all-night-long",
+  },
+  {
+    title: "AIDEN — All Night Long",
+    date: "Apr 10, 2027",
+    dateISO: "2027-04-10",
+    venue: "99 Scott Ave, Brooklyn",
+    image: asset("/images/events/aiden-apr-10.jpg"),
+    imagePosition: "object-bottom lg:object-top",
+    ticketUrl: "https://posh.vip/e/gap-presents-aiden-all-night-long?u=andresdazs230&_t=mxtmcktf&os=ios&src=event_page",
   },
 ];
 
@@ -622,7 +641,7 @@ function EventsSection() {
                     alt={event.title}
                     fill
                     sizes="100vw"
-                    className="object-cover"
+                    className={`object-cover ${event.imagePosition ?? ""}`}
                     style={{ filter: "brightness(0.55)" }}
                   />
                   <div
@@ -670,7 +689,7 @@ function EventsSection() {
                     alt={event.title}
                     fill
                     sizes="50vw"
-                    className="object-cover"
+                    className={`object-cover ${event.imagePosition ?? ""}`}
                     style={{ filter: "brightness(0.5)" }}
                   />
                   <div
@@ -717,6 +736,7 @@ function EventsSection() {
                 date={event.date}
                 venue={event.venue}
                 image={event.image}
+                imagePosition={event.imagePosition}
                 ticketUrl={event.ticketUrl}
                 ctaLabel={event.ctaLabel}
                 index={i}
