@@ -1,23 +1,13 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "Contact",
+  title: sections.contact,
   description: "Bookings, press, and partnership inquiries for ÄGAPĒ Music.",
-  path: "/contact",
-  noindex: true,
+  path: "/contact/",
 });
 
-export default function ContactPage() {
-  return (
-    <StaticPage
-      eyebrow="05"
-      title="Get In Touch"
-      description="For bookings, press, and partnerships, reach out directly at bookings@agapemusic.us."
-      primaryHref="mailto:bookings@agapemusic.us"
-      primaryLabel="Email Us"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="contact" />;
 }

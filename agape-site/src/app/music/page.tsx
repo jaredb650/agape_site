@@ -1,23 +1,13 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "Music",
-  description: "ÄGAPĒ Records releases — techno, trance, and hard dance from NYC's underground.",
-  path: "/music",
-  noindex: true,
+  title: sections.music,
+  description: "ÄGAPĒ Records releases and recorded sets from New York City.",
+  path: "/music/",
 });
 
-export default function MusicPage() {
-  return (
-    <StaticPage
-      eyebrow="02"
-      title="Music"
-      description="Releases from the ÄGAPĒ Records catalog are coming soon. In the meantime, follow us on SoundCloud for the latest."
-      primaryHref="https://soundcloud.com/agape-nyc"
-      primaryLabel="SoundCloud"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="music" />;
 }

@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ÄGAPĒ Music
 
-## Getting Started
+This directory contains the public site at [agapemusic.us](https://agapemusic.us/). The review site is a separate Cloudflare deployment.
 
-First, run the development server:
+Use Node 20.9 or later. Run `npm ci` and `npm run dev` from this directory. Run `npm run build` for a static export in `out/`. A push to `master` publishes that export with the GitHub Pages workflow in the repository root. Keep `public/CNAME` set to `agapemusic.us`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Editing the live design
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The homepage and section pages share `src/components/site/Publication.tsx`. Update content in the same directory.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `catalogue.ts` holds show dates, ticket URLs, flyer crops and resident bios. The calendar, ticket menu and next show share those listings. Dates use New York time. A show remains listed through the following day unless it specifies a different last day.
+- `Calendar.tsx`, `Navigation.tsx` and `options.ts` contain the featured festival, its ticket menu entry and shared links.
+- `Hero.tsx` holds the symbol and tagline. `brand.css` loads the supplied typeface. The supplemental font files can be rebuilt with `scripts/macrons.py`.
+- `Media.tsx` controls the portraits, videos and gallery. Each festival photo uses the same numbered filename for the regular, thumbnail and full-screen images.
+- `Editorial.tsx` holds the contact, footer and terms text. `PrivacyPolicy.tsx` contains the draft policy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Keep preview controls and alternate designs out of the public build.

@@ -1,23 +1,14 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "Privacy",
+  title: sections.privacy,
   description: "Privacy policy for ÄGAPĒ Music.",
-  path: "/privacy",
+  path: "/privacy/",
   noindex: true,
 });
 
-export default function PrivacyPage() {
-  return (
-    <StaticPage
-      eyebrow="Legal"
-      title="Privacy Policy"
-      description="Our full privacy policy is being finalized. For any privacy or data questions, contact privacy@agapemusic.us."
-      primaryHref="mailto:privacy@agapemusic.us"
-      primaryLabel="Contact Us"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="privacy" />;
 }

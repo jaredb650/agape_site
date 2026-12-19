@@ -1,23 +1,14 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "Terms",
+  title: sections.terms,
   description: "Terms of service for ÄGAPĒ Music.",
-  path: "/terms",
+  path: "/terms/",
   noindex: true,
 });
 
-export default function TermsPage() {
-  return (
-    <StaticPage
-      eyebrow="Legal"
-      title="Terms of Service"
-      description="Our full terms of service are being finalized. For any questions, contact legal@agapemusic.us."
-      primaryHref="mailto:legal@agapemusic.us"
-      primaryLabel="Contact Us"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="terms" />;
 }

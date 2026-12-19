@@ -1,0 +1,123 @@
+/* Hardware Black, centered tagline and full-color photography. */
+@font-face {
+  font-family:"AS Serif Sans";
+  src:url("../../app/fonts/ASSerifSans.otf") format("opentype");
+  font-weight:700;
+  font-display:swap;
+}
+/* The supplied face lacks Ē and ē. Draw just these two from its own
+   E/e and spacing macron, keeping the original OTF untouched. */
+@font-face {
+  font-family:"AS Serif Sans";
+  src:url("../../app/fonts/AgapeMacrons.woff") format("woff");
+  unicode-range:U+0112-0113;
+  font-weight:700;
+  font-display:swap;
+}
+.site-frame.hardware-black-plain {
+  --display:"AS Serif Sans",Arial,sans-serif;
+  font-synthesis:none;
+  --body-face:var(--display);
+  --label-face:var(--display);
+  --hand:"Vanilla Cream", cursive;
+  --photo-filter:none;
+  font-family:var(--display);
+}
+/* Place the headline across the full opening so neither the header nor
+   the next-show strip pushes its center away from the viewport center. */
+.hardware-black-plain .study-hero[data-theme="hardware-black"][data-size="no-wordmark"] {
+  padding-top:0;
+  min-height:max(332px,100svh);
+  grid-template:1fr auto auto / 100%;
+}
+.hardware-black-plain .study-message {display:contents}
+.hardware-black-plain .study-hero .study-copy {
+  grid-area:1/1/-1/-1;
+  position:relative;
+  place-self:center;
+  max-width:calc(100% - 2 * var(--margin));
+  text-align:center;
+  font:400 clamp(15px,1.37vw,22px)/1.25 var(--hand);
+  letter-spacing:.02em;
+  transform:rotate(-2deg);
+  -webkit-text-stroke:.35px;
+}
+/* The symbol occupies the middle half of the transparent logo file.
+   Keep it outside the line boxes so the lettering stays centered. */
+.hardware-black-plain .hero-mark {
+  position:absolute;
+  left:50%;bottom:100%;
+  width:clamp(31px,2.8vw,40px);height:auto;
+  transform:translateX(calc(-50% + 1.5px)) rotate(2deg);
+  pointer-events:none;
+}
+.hardware-black-plain .study-copy span+span {margin-top:4px}
+.hardware-black-plain .study-hero .study-message .study-explore {
+  grid-area:2/1;
+  place-self:center;
+  margin:0 0 clamp(16px,5svh,60px);
+  border-color:#ffffff80;
+}
+.hardware-black-plain .study-hero :is(.study-floor,.study-strip) {grid-area:3/1}
+.hardware-black-plain .study-strip .study-tickets {
+  padding-inline:8px 0;
+  color:var(--red);
+  background:none;
+}
+.hardware-black-plain .study-strip .study-tickets:hover {text-decoration:underline;text-underline-offset:4px}
+.hardware-black-plain .statement {
+  grid-template-columns:1fr;
+  justify-items:center;
+  min-height:0;
+  text-align:center;
+}
+.hardware-black-plain .statement-inner p {max-width:35ch;text-wrap:balance}
+.hardware-black-plain .statement-inner .minor {margin-inline:auto}
+.hardware-black-plain .chapter h2:not(.minor),
+.hardware-black-plain .ticket-heading h2,
+.hardware-black-plain .statement h2 {
+  font:400 clamp(36px,3.7vw,68px)/1.1 var(--hand);
+  letter-spacing:.015em;
+  -webkit-text-stroke:.012em;
+  text-transform:none;
+  color:var(--paper);
+}
+.hardware-black-plain .ticket-heading h2 {font-size:26px}
+.hardware-black-plain .statement h2 {font-size:clamp(27px,2.3vw,44px)}
+.hardware-black-plain :is(.study-explore,.study-fest small,.study-strip time,.detail-link,.minor,.facts dt,.ticket-foot a,.quick-show span:last-child) {
+  font-weight:510;
+}
+.hardware-black-plain :is(.clock,.steps output,.date-row time,.study-strip time) {
+  font-variant-numeric:tabular-nums;
+}
+.hardware-black-plain .bio-copy p {line-height:1.6}
+@media(max-width:700px) {
+  .hardware-black-plain .study-hero .study-copy {font-size:clamp(13px,3.82vw,18px)}
+  .hardware-black-plain .chapter h2:not(.minor) {font-size:clamp(25px,7.6vw,42px)}
+  .hardware-black-plain .calendar .chapter-heading h2 {font-size:min(6.3vw,39px)}
+  .hardware-black-plain .contact .chapter-heading h2 {font-size:min(6.5vw,40px)}
+  .hardware-black-plain .date-row {
+    grid-template-columns:clamp(52px,15.6vw,80px) minmax(0,1fr) auto;
+    column-gap:clamp(10px,3.2vw,22px);
+    row-gap:6px;
+    padding:18px 0;
+  }
+  .hardware-black-plain .date-row img {
+    display:block;
+    width:100%;max-width:none;
+    grid-area:1/1/3/2;
+  }
+  .hardware-black-plain .date-row time {
+    grid-area:1/2;align-self:end;
+    font-size:clamp(11px,2.95vw,15px);
+    letter-spacing:.03em;
+  }
+  .hardware-black-plain .date-row time small {display:inline;font-size:.88em;margin-left:.75em}
+  .hardware-black-plain .listing {grid-area:2/2;align-self:start;padding:0}
+  .hardware-black-plain .listing h3 {font-size:clamp(15px,4.7vw,24px)}
+  .hardware-black-plain .listing p {font-size:clamp(11px,3vw,15px);line-height:1.3}
+  .hardware-black-plain .date-row a {grid-area:1/3/3/4;font-size:clamp(10px,2.78vw,14px)}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .hardware-black-plain .study-hero .study-copy {font-size:13px}
+}

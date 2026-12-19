@@ -1,23 +1,13 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "News",
-  description: "The latest from ÄGAPĒ — announcements, editorials, and updates from the collective.",
-  path: "/news",
-  noindex: true,
+  title: sections.news,
+  description: "Recent shows and announcements from ÄGAPĒ Music.",
+  path: "/news/",
 });
 
-export default function NewsPage() {
-  return (
-    <StaticPage
-      eyebrow="03"
-      title="News"
-      description="Editorial archive coming soon. Follow along on Instagram for announcements and updates."
-      primaryHref="https://instagram.com/agapenyc"
-      primaryLabel="Instagram"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="news" />;
 }

@@ -1,0 +1,63 @@
+.study-hero {
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:100svh;margin-top:calc(-1 * var(--header));padding-top:var(--header);
+  display:grid;grid-template-rows:auto minmax(220px,1fr) auto;grid-template-columns:100%;
+  background:#090909;color:var(--paper);font:400 16px/1.25 var(--display);
+}
+.study-hero a {touch-action:manipulation}
+.study-arrow {height:1.38em;width:1.38em;transition:transform .25s ease}
+.study-message {grid-area:1/1;position:relative;z-index:1;align-self:center;padding:clamp(20px,5svh,64px) var(--margin) 12px}
+.study-copy{font:460 15px/1.32 var(--display);letter-spacing:-.012em;margin-top:14px;text-wrap:balance}
+.study-copy span:not(.copy-first){display:block}
+.study-records,.study-explore,.study-tickets{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:400 11px/1.2 var(--label-face);letter-spacing:.075em;text-transform:uppercase;min-height:44px;white-space:nowrap}
+.study-explore {margin-top:23px;border:1px solid currentColor;gap:18px;padding:0 17px;letter-spacing:.09em;transition:background .2s,color .2s,border-color .2s}
+.study-strip,.study-floor{grid-area:3/1;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--margin)}
+.study-strip{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;gap:6px;background:#0c0c0c;color:var(--paper);padding-block:17px;border-bottom:1px solid #ffffff21}
+[data-theme="hardware-black"] .study-strip{border-top:1px solid #ffffff28}
+.study-fest{grid-area:1/1;align-self:end;display:flex;align-items:center;gap:2.15vw}
+.study-fest b{font:560 clamp(12px,3.55vw,16px)/1.1 var(--display);letter-spacing:-.01em}
+.study-fest span {display:none}
+.study-fest span,.study-strip time {font:400 11px/1.1 var(--label-face);letter-spacing:.045em;text-transform:uppercase}
+.study-strip time{grid-area:2/1;align-self:start;color:#ddd}
+.study-strip .study-tickets {grid-area:1/2/3/3;font:560 11px/1 var(--display);min-height:44px;padding:0 clamp(10px,3.1vw,22px);gap:7px;letter-spacing:.05em}
+[data-size="no-wordmark"] .study-message{grid-area:2/1;text-align:center;padding-block:28px clamp(32px,6svh,72px)}
+[data-size="no-wordmark"] .study-copy{margin:0}
+.study-floor {min-height:68px}
+.study-floor a{font-size:clamp(10px,2.55vw,12px);letter-spacing:.04em;gap:5px}
+.study-floor .study-tickets:before{content:"";width:6px;height:6px;background:#e01920;margin-right:4px}
+@media (min-width:540px) and (min-aspect-ratio:1/1) {
+  .study-explore {margin-top:28px;padding-inline:19px}
+  .study-strip{display:flex;gap:2vw;padding-block:clamp(14px,2.25svh,28px)}
+  .study-fest{flex:1;align-self:center}
+  .study-fest span{display:inline;color:#c4c4c4}
+  .study-strip time{align-self:center}
+  .study-strip .study-tickets {gap:13px;font-size:12px}
+  .study-floor{min-height:clamp(66px,9svh,94px)}
+  .study-floor a{font-size:12px}
+}
+@media(max-width:960px){.study-fest span{display:none}}
+@media(max-height:540px) and (orientation:landscape) and (min-width:540px) {
+  .study-hero .study-message .study-copy{font-size:13px}
+  .study-hero .study-message .study-explore{margin-top:16px;min-height:42px;font-size:11px}
+  .study-hero .study-strip{padding-block:10px}
+}
+@media(hover:hover){
+  .study-explore:hover{background:var(--paper);color:#090909;border-color:var(--paper)}
+  .study-fest:hover b{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .study-explore:hover svg{transform:translateY(2px)}
+}
+.study-fest small {font:400 10.5px var(--label-face);letter-spacing:.07em;color:#bcbcb9;text-transform:uppercase}
+.study-fest {gap:clamp(12px,1.65vw,32px)}
+.study-fest span {text-transform:none;letter-spacing:.015em;font-size:13px}
+@media(min-width:540px) and (min-aspect-ratio:1/1) {
+  .study-fest small{font-size:12px}
+  .study-fest b {font-size:clamp(15px,1.35vw,24px)}
+  .study-strip time {font-size:13px}
+}
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .study-hero{view-timeline-name:--opening}
+  }
+}

@@ -1,23 +1,13 @@
-import { StaticPage } from "@/components/layout/StaticPage";
+import { Publication } from "@/components/site/Publication";
+import { sections } from "@/components/site/options";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "About",
-  description: "ÄGAPĒ is a Brooklyn-based electronic music collective and record label pushing NYC's underground forward.",
-  path: "/about",
-  noindex: true,
+  title: sections.about,
+  description: "ÄGAPĒ is a Brooklyn-based electronic music collective and record label pushing NYC’s underground forward.",
+  path: "/about/",
 });
 
-export default function AboutPage() {
-  return (
-    <StaticPage
-      eyebrow="04"
-      title="About ÄGAPĒ"
-      description="A Brooklyn-based collective building the next chapter of NYC's underground. Read the full story on the home page."
-      primaryHref="/#about"
-      primaryLabel="Read More"
-      secondaryHref="/"
-      secondaryLabel="Back Home"
-    />
-  );
+export default function Page() {
+  return <Publication section="about" />;
 }
