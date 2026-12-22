@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { records } from "./options";
-import { DownArrow, useTicketSchedule } from "./Navigation";
+import { DownArrow } from "./Navigation";
+import { useSchedule } from "./Schedule";
 
 export default function Hero() {
-  const { schedule } = useTicketSchedule();
-  const next = schedule[0];
+  const { tickets } = useSchedule();
+  const next = tickets[0];
   const showTitle = next?.title.split(/: | — /)[0];
 
   return (

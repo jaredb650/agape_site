@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { type ReactNode } from "react";
-import { archive, events, isEventVisible, nyToday } from "./catalogue";
+import { RecentShows } from "./Calendar";
 import { Mark } from "./Navigation";
 import { festival, records, instagram, listings, type Section, sections } from "./options";
 
@@ -44,17 +43,13 @@ export function Contact(){
   </section>;
 }
 export function Editions({section}:{section:"music"|"news"|"terms"|"missing"}){
-  const past=section==="news"?[...archive,...events.filter(e=>!isEventVisible(e,nyToday()))].reverse():[];
   return <section className={"chapter editions "+section}>
     <div className="chapter-heading">
       <h2>{section==="missing"?"Page not found":section==="music"?"ÄGAPĒ Records":section==="news"?"Recent shows":sections[section]}</h2>
       {section==="news"&&<Out href={instagram}>Instagram</Out>}
       {section==="music"&&<Out href={records}>SoundCloud</Out>}
     </div>
-    {section==="news"&&<div className="past-shows">{past.slice(0,4).map(e=><figure key={e.dateISO}>
-      <Image src={e.image} width={390} height={485} alt=""/>
-      <figcaption><time className="minor" dateTime={e.dateISO}>{e.date}</time><h3>{e.title}</h3></figcaption>
-    </figure>)}</div>}
+    {section==="news"&&<RecentShows/>}
     {section==="music"&&<p>Techno, trance and hard dance from New York’s underground. <a href="https://soundcloud.com/agape-nyc" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a></p>}
     {section==="news"&&<Out href="https://instagram.com/agapenyc">More announcements</Out>}
     {section==="missing"&&<Link href="/" className="detail-link">Back home</Link>}

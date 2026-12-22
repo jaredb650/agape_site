@@ -4,7 +4,7 @@ type EventItem = {
   title: string;
   date: string; // display string, e.g. "Jul 02, 2026"
   dateISO: string; // machine-readable, e.g. "2026-07-02" — drives auto-hiding
-  hideAfterISO?: string; // optional override: last day the event stays visible (multi-day events)
+  hideAfterISO?: string; // final night of a multi-day event
   venue: string;
   image: string;
   ticketArt?: {objectPosition:string;transform?:string};
@@ -12,24 +12,24 @@ type EventItem = {
   ctaLabel?: string;
 };
 
-/* Events auto-hide once the date in New York rolls past the day AFTER the
-   event date — parties run into the next morning, so tickets stay up through
-   the entire following day as dwell time. No manual removal needed. */
-export function nyToday(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/New_York",
-  }).format(new Date());
+const newYorkClock = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", hourCycle: "h23",
+});
+
+// Before 4 a.m. in New York it's still the previous show's night. Use the
+// local clock first, since subtracting four hours fails on DST weekends.
+export function nyShowDate(now = Date.now()): string {
+  const { year, month, day, hour } = Object.fromEntries(
+    newYorkClock.formatToParts(now).map(({ type, value }) => [type, Number(value)])
+  );
+  const night = Date.UTC(year, month - 1, hour < 4 ? day - 1 : day);
+  return new Date(night).toISOString().slice(0, 10);
 }
 
-function addDays(iso: string, days: number): string {
-  const d = new Date(iso + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
-export function isEventVisible(event: EventItem, todayNY: string): boolean {
-  const lastVisibleDay = event.hideAfterISO ?? addDays(event.dateISO, 1);
-  return todayNY <= lastVisibleDay;
+export function isEventVisible(event: EventItem, showDate: string): boolean {
+  return showDate <= (event.hideAfterISO ?? event.dateISO);
 }
 
 export const events: EventItem[] = [
@@ -43,10 +43,10 @@ export const events: EventItem[] = [
     ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-cleopard2000-2hot2play-andres-garcil-bella-hex-tickets-2004626393506",
   },
   {
-    title: "Refuge: DJ Rush, DEAS, Henry Chow",
+    title: "DJ RUSH — DEAS, Henry Chow",
     date: "Jan 15, 2027",
     dateISO: "2027-01-15",
-    venue: "366 Ten Eyck, BKLYN NY",
+    venue: "Refuge — 366 Ten Eyck, BKLYN NY",
     image: asset("/images/events/refuge-jan-15.jpg"),
     ticketArt: {objectPosition:"center top",transform:"translateY(16%) scale(1.32)"},
     ticketUrl: "https://www.eventbrite.com/e/refuge-friday-agape-w-dj-rush-deas-henry-chow-tickets-2006362472164",

@@ -1,5 +1,5 @@
 export const festival = {
-  end: Date.parse("2027-02-21T12:00:00-05:00"),
+  lastNightISO: "2027-02-20",
   flyer: "/images/events/winter-festival-2027.webp",
   tickets: "https://dice.fm/partner/tickets/event/6dyng3-gap-winter-festival-19th-feb-industry-city-new-york-city-tickets",
   info: "https://agape-festival.com/",

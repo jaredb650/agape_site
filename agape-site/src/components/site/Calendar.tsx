@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { festival, listings } from "./options";
-import { useShows, useFestivalOver } from "./Navigation";
+import { useSchedule } from "./Schedule";
 
 const start=Date.parse("2027-02-19T00:00:00-05:00");
 function tick(notify:()=>void){
@@ -22,7 +22,6 @@ function Countdown(){
 function Feature(){
   const video=useRef<HTMLVideoElement>(null);
   const [playing,setPlaying]=useState(false);
-  const over=useFestivalOver();
   useEffect(()=>{
     const v=video.current;
     if(!v)return;
@@ -30,7 +29,6 @@ function Feature(){
     observer.observe(v);
     return ()=>observer.disconnect();
   },[]);
-  if(over)return null;
   return <div className="festival-card">
     <Image src="/images/festival/industry-city.webp" alt="The festival crowd in the courtyard, seen from the DJ booth" fill className="fest-back"/>
     <video ref={video} className="fest-back" hidden={!playing} muted loop playsInline preload="none" src="/media/winter-fest-banner.mp4"
@@ -46,22 +44,21 @@ function Feature(){
   </div>;
 }
 export default function Calendar(){
-  const visible=useShows();
+  const {upcoming,festivalOver}=useSchedule();
   const [expanded,expand]=useState("");
-  const over=useFestivalOver();
   return <section className="chapter calendar" id="events">
     <div className="chapter-heading">
       <h2>Upcoming events</h2>
       <a className="detail-link" href={listings} target="_blank" rel="noopener noreferrer">View all</a>
     </div>
-    <Feature/>
-    {visible.map(event=>{
+    {!festivalOver&&<Feature/>}
+    {upcoming.map(event=>{
       const d=new Date(event.dateISO+"T12:00:00Z");
       const month=d.toLocaleString("en-US",{month:"short",timeZone:"UTC"});
       const weekday=d.toLocaleString("en-US",{weekday:"short",timeZone:"UTC"});
       const [title,bill]=event.title.split(/: | — /);
       const artists=bill?.split(", ")??[];
-      const summary=artists.length>2 ? artists.slice(0,2).join(", ")+" + more" : bill;
+      const summary=artists.length>2 ? artists.slice(0,2).join(", ")+" and more" : bill;
       const open=expanded===event.dateISO;
       const id="details-"+event.dateISO;
       const place=event.venue.split(",")[0].replace("366 Ten Eyck","366 Ten Eyck St").replace("Warehouse Location — Brooklyn","Warehouse");
@@ -71,7 +68,7 @@ export default function Calendar(){
         <Image src={event.image} alt="" width={126} height={168}/>
         <div className="listing">
           <h3><button aria-expanded={open} aria-controls={id} onClick={()=>expand(open?"":event.dateISO)} type="button">
-            {title}<span className="expand-glyph" aria-hidden="true"/>
+            {title}
           </button></h3>
           <p>{summary}</p>
         </div>
@@ -86,6 +83,14 @@ export default function Calendar(){
        </div>
       </article>
     })}
-    {over&&!visible.length&&<p className="empty">New dates will appear here. <a href={listings}>View all events</a></p>}
+    {festivalOver&&!upcoming.length&&<p className="empty">New dates will appear here. <a href={listings}>View all events</a></p>}
   </section>;
+}
+
+export function RecentShows(){
+  const {recent}=useSchedule();
+  return <div className="past-shows">{recent.map(e=><figure key={e.dateISO}>
+    <Image src={e.image} width={390} height={485} alt=""/>
+    <figcaption><time className="minor" dateTime={e.dateISO}>{e.date}</time><h3>{e.title}</h3></figcaption>
+  </figure>)}</div>;
 }

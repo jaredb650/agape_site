@@ -8,8 +8,8 @@ Use Node 20.9 or later. Run `npm ci` and `npm run dev` from this directory. Run 
 
 The homepage and section pages share `src/components/site/Publication.tsx`. Update content in the same directory.
 
-- `catalogue.ts` holds show dates, ticket URLs, flyer crops and resident bios. The calendar, ticket menu and next show share those listings. Dates use New York time. A show remains listed through the following day unless it specifies a different last day.
-- `Calendar.tsx`, `Navigation.tsx` and `options.ts` contain the featured festival, its ticket menu entry and shared links.
+- `catalogue.ts` holds show dates, ticket URLs, flyer crops and resident bios. Shows leave the calendar, ticket menu and Up next at 4 a.m. New York time the following morning and move to Recent shows. For a multi-night event, set `hideAfterISO` to the final night.
+- `Schedule.tsx` shares the live schedule across the site. The featured festival uses `lastNightISO` in `options.ts` for the same cutoff. Its banner is in `Calendar.tsx`.
 - `Hero.tsx` holds the symbol and tagline. `brand.css` loads the supplied typeface. The supplemental font files can be rebuilt with `scripts/macrons.py`.
 - `Media.tsx` controls the portraits, videos and gallery. Each festival photo uses the same numbered filename for the regular, thumbnail and full-screen images.
 - `Editorial.tsx` holds the contact, footer and terms text. `PrivacyPolicy.tsx` contains the draft policy.

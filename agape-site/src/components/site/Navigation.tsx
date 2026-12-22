@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { events, isEventVisible, nyToday } from "./catalogue";
+import { useEffect, useRef, useState } from "react";
+import { useSchedule } from "./Schedule";
 import Image from "next/image";
 import { festival, records, listings, navigation, type Section } from "./options";
 
@@ -14,38 +14,6 @@ export function Mark({home="#top",close}: {home?:string;close?:()=>void}) {
   return <a className="study-mark" href={home} onClick={close} aria-label="ÄGAPĒ home">
     <Image src="/images/agape_logo_white.png" width={76} height={76} priority alt=""/>
   </a>;
-}
-
-export function minuteTick(notify:()=>void){
-  const interval=window.setInterval(notify,60000);
-  document.addEventListener("visibilitychange",notify);
-  return ()=>{window.clearInterval(interval);document.removeEventListener("visibilitychange",notify)};
-}
-export function useFestivalOver(){
-  return useSyncExternalStore(minuteTick,()=>Date.now() > festival.end,()=>false);
-}
-
-export function useShows(){
-  const today=useSyncExternalStore(minuteTick,nyToday,()=>"");
-  return events.filter(show=>isEventVisible(show,today));
-}
-
-// The calendar features the festival separately. Tickets and Up next need it in date order.
-const winterShow = {
-  title: "Winter Festival",
-  dateISO: "2027-02-19",
-  date: "Feb 19–20, 2027",
-  venue: "Industry City, Brooklyn",
-  ticketUrl: festival.tickets,
-  image: festival.flyer,
-  ticketArt: {objectPosition:"center 26%"},
-};
-
-export function useTicketSchedule(){
-  const shows=useShows();
-  const over=useFestivalOver();
-  const schedule=over ? shows : [...shows,winterShow].sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
-  return {schedule,over};
 }
 
 type NavProps={base:string;active:string;close?:()=>void};
@@ -62,7 +30,7 @@ function openPanel(panel:HTMLDialogElement|null){
 }
 
 function TicketList({base}:{base:string}) {
-  const {schedule}=useTicketSchedule();
+  const {tickets}=useSchedule();
   const drawer=useRef<HTMLDialogElement>(null);
   const close=()=>drawer.current?.close();
   return <>
@@ -74,7 +42,7 @@ function TicketList({base}:{base:string}) {
       onClick={e=>{if(e.target===e.currentTarget)close()}}>
       <div className="ticket-sheet">
         <div className="ticket-heading"><h2 id="ticket-title">Tickets</h2><button className="cross" type="button" onClick={close} aria-label="Close tickets">×</button></div>
-        {schedule.map(show=><a key={show.dateISO} href={show.ticketUrl} rel="noopener noreferrer" target="_blank" className="quick-show"
+        {tickets.map(show=><a key={show.dateISO} href={show.ticketUrl} rel="noopener noreferrer" target="_blank" className="quick-show"
           aria-label={show.title+", "+show.date}>
           <Image src={show.image} alt="" fill className="ticket-flyer" style={show.ticketArt}/>
           <span><time dateTime={show.dateISO}>{show.date}</time><b>{show.title.split(/: | — /)[0]}</b></span>
@@ -89,7 +57,7 @@ function TicketList({base}:{base:string}) {
 
 function Menu({base,active}:NavProps) {
   const dialog=useRef<HTMLDialogElement>(null);
-  const over=useFestivalOver();
+  const {festivalOver:over}=useSchedule();
   const close=()=>dialog.current?.close();
   useEffect(()=>{
     const desktop=matchMedia("(min-width:961px)");
