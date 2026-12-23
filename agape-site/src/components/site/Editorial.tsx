@@ -36,6 +36,7 @@ export function Contact(){
       <div><h3 className="minor">Bookings</h3><a href="mailto:bookings@agapemusic.us">bookings@agapemusic.us</a></div>
       <div>
         <h3 className="minor">Press &amp; partnerships</h3>
+        <a href="mailto:andres@agapemusic.us">andres@agapemusic.us</a>
         <a href="mailto:dani@agapemusic.us">dani@agapemusic.us</a>
         <a href="mailto:louisa@agapemusic.us">louisa@agapemusic.us</a>
       </div>
